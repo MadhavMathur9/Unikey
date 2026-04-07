@@ -1,0 +1,19 @@
+{
+  "name": "unikey",
+  "version": "1.0.0",
+  "description": "Secure random password generator with a sleek, modern UI.",
+  "main": "dist/popup.js",
+  "scripts": {
+    "build": "esbuild src/popup.ts --bundle --outfile=dist/popup.js --format=esm",
+    "watch": "esbuild src/popup.ts --bundle --outfile=dist/popup.js --format=esm --watch",
+    "package": "powershell -Command \"Compress-Archive -Path dist, icons, manifest.json, popup.html, popup.css -DestinationPath unikey.zip -Force\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@types/chrome": "^0.2.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
