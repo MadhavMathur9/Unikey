@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unikey</title>
+  <link rel="stylesheet" href="popup.css">
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-title">
+        <svg class="logo" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+        </svg>
+        <h1>Unikey</h1>
+      </div>
+      <p class="subtitle">Generate secure passwords instantly</p>
+    </header>
+
+    <main>
+      <!-- Card 1: Password Display & Strength -->
+      <div class="card card-1">
+        <div class="password-wrapper">
+          <input type="text" id="password-display" readonly aria-label="Generated Password">
+        </div>
+        
+        <button id="btn-copy" class="btn-primary copy-btn" aria-label="Copy to clipboard">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          Copy Password
+        </button>
+        <div id="copy-toast" class="toast hidden">Copied!</div>
+
+        <div class="strength-section">
+          <div class="strength-header">
+            <span class="section-label">Strength</span>
+            <span id="strength-label" class="badge">Medium</span>
+          </div>
+          <div class="strength-bar-container">
+            <div id="strength-bar" class="strength-bar" data-strength="medium"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Length Slider -->
+      <div class="card card-2">
+        <div class="length-header">
+          <label for="length-slider" class="section-label">Length</label>
+          <span id="length-value" class="badge">16</span>
+        </div>
+        <div class="slider-wrapper">
+          <span class="slider-label">4</span>
+          <input type="range" id="length-slider" min="4" max="64" value="16">
+          <span class="slider-label">64</span>
+        </div>
+      </div>
+
+      <!-- Card 3: Character Sets -->
+      <div class="card card-3">
+        <label class="toggle-row">
+          <span>Uppercase (A-Z)</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="chk-uppercase" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+        
+        <label class="toggle-row">
+          <span>Lowercase (a-z)</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="chk-lowercase" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+
+        <label class="toggle-row">
+          <span>Numbers (0-9)</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="chk-numbers" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+
+        <label class="toggle-row">
+          <span>Symbols (!@#$...)</span>
+          <div class="toggle-switch">
+            <input type="checkbox" id="chk-symbols" checked>
+            <span class="toggle-slider"></span>
+          </div>
+        </label>
+      </div>
+      
+      <div id="error-message" class="error-msg hidden">Select at least one character type</div>
+
+      <!-- Actions -->
+      <div class="actions-section">
+        <button id="btn-regenerate" class="btn-outline">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          Regenerate Password
+        </button>
+      </div>
+
+    </main>
+  </div>
+  
+  <script type="module" src="dist/popup.js"></script>
+</body>
+</html>
